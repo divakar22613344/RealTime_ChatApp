@@ -2,8 +2,7 @@ Rails.application.routes.draw do
   root "pages#home"
   devise_for :users
 
-  #user_contacts_path
-  scope :users, only: [] do
+  resources :users do
     resources :contacts, only: [:index, :create, :destroy]
   end
 
