@@ -13,6 +13,8 @@ class User < ApplicationRecord
   # between users and groups where users act as admins. 
   has_many :admin_groups, class_name: 'Group', foreign_key: 'admin_id'
 
-
+  # Define associations for added users and groups separately
+  has_many :added_users, through: :contacts, source: :contactable, source_type: 'User'
+  has_many :added_groups, through: :contacts, source: :contactable, source_type: 'Group'
 
 end
