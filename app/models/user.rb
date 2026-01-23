@@ -6,5 +6,13 @@ class User < ApplicationRecord
 
   # Polymorphic association for contacts
   has_many :contacts, dependent: :destroy
-  has_many : conversants, dependent: :destroy
+
+  has_many :conversants, dependent: :destroy
+
+  # :admin_groups is not a physical table but rather an association name used in the User model to facilitate the relationship 
+  # between users and groups where users act as admins. 
+  has_many :admin_groups, class_name: 'Group', foreign_key: 'admin_id'
+
+
+
 end

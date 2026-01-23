@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_23_101024) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_23_101646) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -34,6 +34,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_23_101024) do
     t.index ["user_id"], name: "index_conversants_on_user_id"
   end
 
+  create_table "group_users", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "group_id", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["group_id"], name: "index_group_users_on_group_id"
+    t.index ["user_id"], name: "index_group_users_on_user_id"
+  end
+
+  create_table "groups", force: :cascade do |t|
+    t.bigint "admin_id"
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
+    t.index ["admin_id"], name: "index_groups_on_admin_id"
+  end
+
   create_table "rooms", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
@@ -55,4 +72,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_23_101024) do
   add_foreign_key "contacts", "users"
   add_foreign_key "conversants", "rooms"
   add_foreign_key "conversants", "users"
+  add_foreign_key "group_users", "groups"
+  add_foreign_key "group_users", "users"
+  add_foreign_key "groups", "users", column: "admin_id"
 end
