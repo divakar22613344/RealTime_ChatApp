@@ -1,0 +1,31 @@
+<div id="user_profile_<%= user.id%>">
+    <div class="flex justify-between py-2 px-2 rounded-lg flex hover:bg-gray-100 <%= "bg-gray-100" if params[:id].to_i == user.id && request.url.include?("/users/") %>">
+        <div class="text-left flex">
+            <div class="relative inline-flex items-center justify-center">
+                <div class="flex items-center justify-center relative">
+                    <%= render partial: "layouts/avatar/avatar", locals: {instance: user } %>
+                    <%#= render "users/mode", user: user %>
+                </div>
+            </div>
+
+            <div class="text-left ">
+                <%= link_to user.name, user_path(user.id), 
+                class: "px-3 pt-2 font-semibold text-grey-800 hover:underline hover:bg-gray-100" %>
+
+                <div id="last_message_user_<%= user.id%>" class="px-3 pt-0">
+                    <%#= last_message_room(current_user, user) if current_user.present? %>
+                </div>
+            </div>
+        </div>
+        <!-- If the url line doesn't include /users or /contacts or /groups -->
+        <div id="user_count_<%= user.id if (params[:id].to_i != user.id && request.url.include?("/users")) || request.url.include?("/contacts") || request.url.include?("/groups") %>">
+            <div class="text-white p-2 hidden">
+                <div class="avatar_circle bg-green-500 " style="padding:5px; width:36px; height:36px; outline:0px;font-size: 16px;">
+                    <div>
+                        0
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
