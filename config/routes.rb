@@ -16,6 +16,8 @@ Rails.application.routes.draw do
     resources :avatar, only: [:destroy], module: :groups
   end
 
+  get 'search', to: 'search#find_all'
+
   
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
