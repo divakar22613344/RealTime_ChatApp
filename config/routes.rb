@@ -4,12 +4,17 @@ Rails.application.routes.draw do
 
   resources :users, only: [:show]
 
-  resources :users do
+  resources :users, only: [] do
+    resource :avatar, only: [:destroy], module: :users
     resources :contacts, only: [:index, :create, :destroy]
   end
 
   #group_path
   resources :groups #Defines /groups/:id
+
+  resources :groups, only: [] do
+    resources :avatar, only: [:destroy], module: :groups
+  end
 
   
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
