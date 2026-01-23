@@ -8,6 +8,9 @@ Rails.application.routes.draw do
     resources :contacts, only: [:index, :create, :destroy]
   end
 
+  #group_path
+  resources :groups #Defines /groups/:id
+
   
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
