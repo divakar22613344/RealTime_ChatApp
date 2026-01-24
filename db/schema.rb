@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_24_012937) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_24_022646) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -59,6 +59,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_24_012937) do
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.index ["room_id"], name: "index_conversants_on_room_id"
+    t.index ["user_id", "room_id"], name: "index_conversants_on_user_id_and_room_id", unique: true
     t.index ["user_id"], name: "index_conversants_on_user_id"
   end
 
