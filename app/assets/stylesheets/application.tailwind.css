@@ -153,3 +153,38 @@
   filter: alpha(opacity = 80); /* required for opacity to work in IE */
   z-index: 50000000;
 }
+
+/* SIDEBAR OPEN/CLOSE */
+
+#sidebar_div {
+  transition: width 0.3s ease-in-out !important;
+}
+
+.sidebar_div_close {
+  width: 60px !important;
+  min-width: 60px !important;
+  overflow: visible !important;
+  /* padding:2px; */
+  /* overflow-y: auto; */
+  /* padding: 8px 12px 8px; */
+}
+
+/* on click to close the sidebar*/
+.slidebar_close {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease !important;
+  pointer-events: none !important;
+}
+
+/* on click to open the sidebar*/
+.slidebar_open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease !important;
+  pointer-events: auto !important;
+}

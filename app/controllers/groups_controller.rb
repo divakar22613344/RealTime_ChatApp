@@ -1,4 +1,4 @@
-class GroupsController < ApplicationController
+class GroupsController < AuthorizedGroupController
     before_action :set_group, except: [:new, :create]
 
     def new
@@ -11,7 +11,7 @@ class GroupsController < ApplicationController
         @users = current_user.added_users
         @groups = current_user.added_groups
         
-        @current_group = @group
+        #@current_group = @group
         @group_users = @current_group.users
    
         @message = current_user.messages.build

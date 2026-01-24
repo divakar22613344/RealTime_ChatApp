@@ -6,7 +6,7 @@
                 <div class="rounded-lg py-3 bg-gray-500 px-5 inline-block text-white cUser_msg_<%= message.user.id %>" >             
 
                     <% unless ( message.messageable_type == "Room") %>
-                        <h6><%= message.user.email%></h6>
+                        <h6 class="cUser_name_<%= message.user.id %>"><%= message.user.name || message.user.email%></h6>
                     <% end %>
                     <div>
                         <%= message.created_at.strftime("%H:%M:%S") %>
@@ -15,7 +15,7 @@
                     <%# turbo-frame id="message_1_controls" %>
                     <%= turbo_frame_tag [dom_id(message), "controls"] do %>
                         <% if delButton %>
-                            <div class="hidden cUser_delButton_<%= message.user.id %>">
+                            <div class="hidden cUser_delButton_<%= message.user.id %> allUsers_delButton_group">
                                 <%# Delete Button %>
                                 <%= link_to 'Delete',  message_path(message), method: :delete,
                                 data: { confirm: "Are you sure?", turbo_method: :delete }, class: "" %>

@@ -3,6 +3,7 @@
   <%= ".cUser_msg_#{current_user&.id}" %> { background-color: rgb(0, 0, 0) !important; padding: 10px; }
   <%= ".cUser_delButton_#{current_user&.id}" %> { display: block; }
   <%= ".cUser_name_#{current_user&.id}" %> { display: none; }
+  <%= ".allUsers_delButton_group" if current_user&.id == @current_group.admin_id %> { display: block; }
 </style>
 
 <!-- Belongs only the current_group page -->
@@ -42,7 +43,7 @@
                 <div id="messages" data-notifications-update-target="messageArea" tabindex="0">
                     <% @messages.each do |message| %>
                         <%= render partial: "messages/message", locals: { message: message,
-                        delButton: message.user == current_user} %>
+                        delButton: message.user == current_user || (message.messageable_type == "Group" && Group.find(message.messageable_id).admin_id == current_user.id)} %>
                     <% end %>
                 </div>
             </div>       
@@ -61,7 +62,7 @@
         "           
     >       
         <!-- SIDEBAR TOGGLE ICON -->
-        <%#= render partial: "layouts/sidebar/sidebar_button" %>               
+        <%= render partial: "layouts/sidebar/sidebar_button" %>               
        
         <div id="sidebar_content" class="h-[calc(100vh-83px)] flex flex-col overflow-y-auto
         <%#= 'slidebar_close' if current_user.preference && current_user.preference[:sidebar_position] == false %>
@@ -81,7 +82,7 @@
                 </div>
             <%else%>
                 <div class="px-1 py-2">
-                    <%= link_to "Leave the group", "#{@current_group.id}/group_users/#{@current_user.id}", data: {turbo_method: :delete, turbo_confirm: "Are you sure?"}, class: "space-x-2 rounded-lg py-3 px-5 bg-red-600 text-white block font-medium;" %>
+                    <%= link_to "Leave the group", destroy_users_group_path(@current_group, user_ids: [current_user.id]), data: {turbo_method: :delete, turbo_confirm: "Are you sure?"}, class: "space-x-2 rounded-lg py-3 px-5 bg-red-600 text-white block font-medium;" %>
                 </div>
             <% end %>
 

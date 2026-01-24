@@ -22,7 +22,19 @@ class MessagesController < ApplicationController
                     message: @message,
                     delButton: @display_delButton
                     }
-                )                 
+                )
+                if (@message.messageable_type == "Group")
+                    # Add Delete Button to the group admin 
+                    Turbo::StreamsChannel.broadcast_replace_to(
+                        "user_#{messageable.admin_id}_channel",
+                        target: "message_#{@message.id}",
+                        partial: "messages/message",
+                        locals: {
+                        message: @message,
+                        delButton: true
+                        }
+                    )
+                end                 
 
             else
                 flash[:danger] = @message.errors.full_messages.join(", ")
