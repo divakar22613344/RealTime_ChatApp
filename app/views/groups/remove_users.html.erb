@@ -1,0 +1,43 @@
+<%= turbo_frame_tag :modal do %>
+  <div data-controller="turbomodal" data-action="turbo:submit-end->turbomodal#submitEnd">
+    <div class="blur-overlay"></div>
+    <div class="modal">
+        <div class="mx-auto w-full">
+        
+          <span class="absolute top-0 bottom-0 right-0 px-4 py-3 cursor-pointer" data-controller="turbomodal" data-action="click->turbomodal#close">
+              <svg class="fill-current h-6 w-6 text-black" role="button" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><title>Close</title><path d="M14.348 14.849a1.2 1.2 0 0 1-1.697 0L10 11.819l-2.651 3.029a1.2 1.2 0 1 1-1.697-1.697l2.758-3.15-2.759-3.152a1.2 1.2 0 1 1 1.697-1.697L10 8.183l2.651-3.031a1.2 1.2 0 1 1 1.697 1.697l-2.758 3.152 2.758 3.15a1.2 1.2 0 0 1 0 1.698z"/></svg>
+          </span>
+            <div class="font-bold my-2">Remove Users from the Group "<%= @group.name %>"</div>
+
+        <%= form_with url: destroy_users_group_path(@group), method: :delete do |form| %>
+            <div class="my-5">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Select</th>
+                            <th> Name / Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% @users.each do |user| %>
+                            <tr>
+                                <td>
+                                    <%= form.check_box :user_ids, { multiple: true }, user.id, nil %>
+                                </td>
+                                <td>
+                                    <%= user.name || user.email %>
+                                </td>
+                            </tr>
+                        <% end %>
+                    </tbody>
+                </table>
+            </div>
+            <div class="w-full md:w-3/12 sm:-1/12 pr-2">
+                <%= form.submit 'Remove Selected Users', class: "rounded-lg py-3 px-5 bg-blue-600 text-white inline-block font-medium cursor-pointer" %>
+            </div>
+        <% end %>
+
+        </div>    
+      </div>
+  </div>
+<% end %>

@@ -23,7 +23,9 @@
   color: white; /* You can adjust the text color */
   font-size: 18px; /* Adjust the font size of the letter "T" */
   font-weight: 600; /* You can adjust the font weight if needed */
-  transition: background-color 0.1s ease, outline 0.1s ease;
+  transition:
+    background-color 0.1s ease,
+    outline 0.1s ease;
   outline: 10px solid rgb(229, 231, 235);
 }
 
@@ -37,20 +39,23 @@
   color: rgb(31 41 55); /* You can adjust the text color */
   font-size: 18px; /* Adjust the font size of the letter "T" */
   font-weight: 600; /* You can adjust the font weight if needed */
-  transition: background-color 0.1s ease, outline 0.1s ease;
+  transition:
+    background-color 0.1s ease,
+    outline 0.1s ease;
 }
 
 /* Alert styles */
 
-.alert-danger{
-  background-color: rgb(233, 0, 0)
+.alert-danger {
+  background-color: rgb(233, 0, 0);
 }
-.alert-alert{
-  background-color: rgb(99, 99, 99)
+.alert-alert {
+  background-color: rgb(99, 99, 99);
 }
 
-.alert-notice, .alert-success{
-  background-color: rgb(0, 182, 106)
+.alert-notice,
+.alert-success {
+  background-color: rgb(0, 182, 106);
 }
 
 /* SCROLLBARS*/
@@ -85,7 +90,6 @@
   scrollbar-color: rgb(182, 182, 182) rgb(228, 228, 228); /* You can adjust these colors */
 }
 
-
 *::-moz-scrollbar {
   width: 10px;
 }
@@ -95,7 +99,7 @@
 }
 
 *::-moz-scrollbar-track {
-  background-color: rgb(196, 196, 196);/* You can adjust this color */
+  background-color: rgb(196, 196, 196); /* You can adjust this color */
 }
 
 /* AVATAR BIG STYLES */
@@ -109,9 +113,43 @@
   cursor: var(--custom-cursor, default);
 }
 
-.ProfilePhoto.no-photo{
+.ProfilePhoto.no-photo {
   font-size: 10rem;
-    white-space: nowrap;
+  white-space: nowrap;
 }
 
+/* MODAL WINDOW */
 
+.modal {
+  position: fixed;
+  z-index: 1000000000;
+  padding: 2em;
+
+  /* Centering */
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  overflow: auto;
+  background-color: rgb(0, 0, 0);
+  background-color: rgb(255, 255, 255);
+  border-radius: 5px;
+
+  /* Add the drop shadow */
+  box-shadow:
+    0 0 10px 0 rgba(0, 0, 0, 0.2),
+    0 5px 10px 0 rgba(0, 0, 0, 0.19);
+}
+/* DIV-element with black background and 50% opacity */
+.blur-overlay {
+  /* position: absolute; */
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: #000;
+  opacity: 0.7;
+  filter: alpha(opacity = 80); /* required for opacity to work in IE */
+  z-index: 50000000;
+}

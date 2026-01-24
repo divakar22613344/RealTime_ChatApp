@@ -9,6 +9,7 @@ class User < ApplicationRecord
 
   # Polymorphic association for contacts
   has_many :contacts, dependent: :destroy
+
   has_many :messages, dependent: :destroy
 
   has_many :conversants, dependent: :destroy
@@ -20,6 +21,11 @@ class User < ApplicationRecord
   # Define associations for added users and groups separately
   has_many :added_users, through: :contacts, source: :contactable, source_type: 'User'
   has_many :added_groups, through: :contacts, source: :contactable, source_type: 'Group'
+
+  # User.not_in_group(provide specific group)
+  # and they are in the contacts list of the current_user
+  scope :not_in_group, ->(group, c_user) { where(id: c_user.added_users.select(:id))
+                                          .where.not(id: group.users.select(:id)) }
   
 
   def self.find_users(search_item)
