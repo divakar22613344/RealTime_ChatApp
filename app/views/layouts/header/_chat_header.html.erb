@@ -1,0 +1,19 @@
+<div class="inline-block text-left" id="chat_header_<%= instance&.id %>">
+  <div class="flex flex-row items-center">
+    <div class="text-left">
+      <%= render partial: "layouts/avatar/avatar", locals: {instance: instance } %>   
+    </div>
+    <div class="text-left px-2">             
+        <h2 class="font-bold"><span class="uppercase">"<%= instance.name %>"</span></h2>
+            <% if instance&.is_a?(Group) %>
+                <div id="chat_header_members_<%= instance.id %>">
+                <% online_users = instance&.users&.where(mode: "online").count if instance&.users&.respond_to?(:mode) %>
+                <%= instance&.users&.count %>  member<%= 's' if instance&.users.count > 1 %><% if (online_users && online_users > 0) %>, <%= online_users %> online<%end%>                           
+            <% end %>
+            <% if instance&.is_a?(User) %>                             
+                <% instance&.mode %>
+            <% end %>
+        </div>
+    </div>
+  </div>
+</div>

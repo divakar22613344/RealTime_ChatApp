@@ -1,6 +1,97 @@
+<style>
+  <%= ".cUser_msgAlign_#{current_user&.id}" %> { display: flex; justify-content: flex-end }
+  <%= ".cUser_msg_#{current_user&.id}" %> { background-color: rgb(0, 0, 0) !important; padding: 10px; }
+  <%= ".cUser_delButton_#{current_user&.id}" %> { display: block; }
+  <%= ".cUser_name_#{current_user&.id}" %> { display: none; }
+</style>
+
+<!-- Belongs only the current_group page -->
+<%= turbo_stream_from @current_group %>
+<%= turbo_stream_from "group_users" %>
+
+<%= turbo_stream_from "chat_header" %>
+<%= turbo_stream_from "group_users" %>
+
+<!-- Belongs the contacts index page and the current_group -->
+<%= turbo_stream_from "users" %>
+<%= turbo_stream_from "all_contacts_#{current_user.id}" %>
+
+<%= turbo_stream_from "user_#{current_user.id}_channel" %>
+<%= turbo_stream_from "user_notification_#{current_user.id}_channel" %>
+
+<%= turbo_stream_from "user_mode" %>
+<%= turbo_stream_from "user_mode_channel" %>
+
+<!-- Additional streaming ffrom the Last Message Group Channel-->
+<%= turbo_stream_from "last_message_group" %>
+
+
 <div class="flex flex-col md:flex-row md:space-x-0 overflow-y-auto" style="overflow-y: hidden;">
     <%= render partial:"layouts/left_column" %>
 
-    <div class="bg-gray-100 p-4 pb-2 md:col-span-1 md:w-2/3 overflow-y-auto sm:h-[calc(100vh-65px)] h-[calc(75vh-65px)]">
+     <!-- MIDDLE COLUMN  -->
+    <div class="bg-gray-100 p-4 pb-0 md:col-span-1 md:w-2/3 overflow-y-auto sm:h-[calc(100vh-65px)] h-[calc(75vh-65px)]">
+        <!-- CHAT HEADER -->
+        <div class="flex bg-gray-100" id="chat_header">
+            <%= render partial: "layouts/header/chat_header", locals: {instance: @user || @current_group } %>
+        </div> 
+
+        <!-- CHAT ROOM -->
+        <div data-controller = "chat" class="h-[calc(100vh-220px)] overflow-y-auto">
+            <div data-controller="notifications-update">
+                <div id="messages" data-notifications-update-target="messageArea" tabindex="0">
+                    <% @messages.each do |message| %>
+                        <%= render partial: "messages/message", locals: { message: message,
+                        delButton: message.user == current_user} %>
+                    <% end %>
+                </div>
+            </div>       
+        </div>
+
+        <div class="py-2">           
+            <!-- NEW MESSAGE FORM -->
+            <%= render 'messages/form_new_message' %> 
+        </div>     
+    </div>
+   
+    <!-- SIDEBAR -->
+    <div id = "sidebar_div" data-controller="sidebar" data-sidebar-target="sidebar"
+        class="bg-gray-200 bg-opacity-100 w-5/6 md:w-3/6 lg:w-2/6 px-2 max-h-[calc(100vh)] justify-between
+        <%#= ' sidebar_div_close' if current_user.preference && current_user.preference[:sidebar_position] == false %>
+        "           
+    >       
+        <!-- SIDEBAR TOGGLE ICON -->
+        <%#= render partial: "layouts/sidebar/sidebar_button" %>               
+       
+        <div id="sidebar_content" class="h-[calc(100vh-83px)] flex flex-col overflow-y-auto
+        <%#= 'slidebar_close' if current_user.preference && current_user.preference[:sidebar_position] == false %>
+        " >
+
+            <div class="text-left pb-4">
+                <%= render partial: "layouts/avatar/avatar_big", locals: {instance: @user || @current_group } %>   
+            </div>               
+
+            <div class="px-1 py-2">
+                <%= link_to "Add users", "#{@current_group.id}/add_users", data: {turbo_frame: "modal"}, class: "space-x-2 rounded-lg py-3 px-5 bg-blue-600 text-white block font-medium;" %>
+            </div>
+
+            <% if current_user.id == @current_group.admin_id%>
+                <div class="px-1 py-2">
+                    <%= link_to "Remove users", "#{@current_group.id}/remove_users", data: {turbo_frame: "modal"}, class: "space-x-2 rounded-lg py-3 px-5 bg-blue-600 text-white block font-medium;" %>
+                </div>
+            <%else%>
+                <div class="px-1 py-2">
+                    <%= link_to "Leave the group", "#{@current_group.id}/group_users/#{@current_user.id}", data: {turbo_method: :delete, turbo_confirm: "Are you sure?"}, class: "space-x-2 rounded-lg py-3 px-5 bg-red-600 text-white block font-medium;" %>
+                </div>
+            <% end %>
+
+            <!-- Add group_chat_controller.js to check if the user is in the group. If not - redirect to the contacts --> 
+            <div class="top-2 h-auto overflow-y-auto" data-controller="group-chat" data-group-chat-current-user-id-value="<%= current_user.id %>">
+                <!-- RENDER GROUP USERS -->
+                <div id="group_users">
+                    <%= render partial: 'group_users/group_user', collection: @group_users, as: :group_user, locals:{ current_user: current_user, current_group: @current_group} %>
+                </div>
+            </div>
+        </div>
     </div>
 </div>

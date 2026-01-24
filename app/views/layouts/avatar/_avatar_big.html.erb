@@ -1,0 +1,13 @@
+<div id="avatar_big_<%= instance.id %>" style="width:100%">                     
+    <% if instance.avatar.present? %>
+        <div class="w-full flex justify-center items-center overflow-hidden"  style=" <%= gradient_from_created_at(instance.created_at) %>">
+                <%= image_tag instance.avatar, class:"max-w-full object-cover", style:"width: 100%; object-fit: cover;position: relative;" %> 
+        </div>
+    <% else %>
+        <div class="w-full h-full justify-center items-center p-4 avatar_big" style="outline:0px;font-size: 20px; width:100%; color:white;  <%= gradient_from_created_at(instance.created_at) %>">
+            <div class="ProfilePhoto no-photo">
+                <%= first_letters(instance.name.to_s.upcase) %>                    
+            </div>
+        </div>
+    <% end %>   
+</div>

@@ -1,0 +1,22 @@
+<div class="flex justify-between py-2 px-3 rounded-lg flex hover:bg-gray-100 <%= "bg-gray-100" if current_user.id == group_user.id%>">
+    <div class="text-left flex">           
+
+        <div class="relative inline-flex items-center justify-center">
+            <div class="flex items-center justify-center relative">
+            <%= render partial: "layouts/avatar/avatar", locals: {instance: group_user } %>
+            <%#= render "group_users/group_user_mode", user: group_user %>       
+            </div>
+        </div>
+        <div class="text-left pt-2">
+            <% if current_user&.id != group_user&.id %>
+                <%= link_to group_user.name, user_path(group_user.id),
+                class: "px-3 font-semibold text-grey-800 hover:underline hover:bg-gray-100" %>           
+            <%elsif (current_user&.id == group_user&.id)%>
+                <%= content_tag(:div, class: "font-semibold text-grey-800 hover:underline px-3 rounded-lg flex hover:bg-gray-100 #{"bg-gray-100" if (group_user.id).to_i == current_user.id}") do %>
+                    <%= group_user.name%>
+                <% end %>
+            <% end %>
+            <% if (group_user&.id == current_group.admin_id) %><div class="px-3">admin</div><%end%>
+        </div>         
+    </div>
+</div>

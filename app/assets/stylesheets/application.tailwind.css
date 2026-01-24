@@ -98,4 +98,20 @@
   background-color: rgb(196, 196, 196);/* You can adjust this color */
 }
 
+/* AVATAR BIG STYLES */
+
+.avatar_big {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  background: linear-gradient(var(--color-white) -125%, var(--color-user));
+  cursor: var(--custom-cursor, default);
+}
+
+.ProfilePhoto.no-photo{
+  font-size: 10rem;
+    white-space: nowrap;
+}
+
 
