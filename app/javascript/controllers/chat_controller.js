@@ -22,7 +22,11 @@ export default class extends Controller {
             mutation.addedNodes.length > 0
           ) {
             console.log("Change detected: Node(s) added or removed.");
-            requestAnimationFrame(() => this.scrollToBottom());
+            let shouldScroll = this.isAtBottom(); // Check if user is at the bottom before new messages arrive
+
+            if (shouldScroll) {
+              requestAnimationFrame(() => this.scrollToBottom());
+            }
           }
         }
       });
@@ -36,6 +40,27 @@ export default class extends Controller {
 
   disconnect() {
     this.scrollObserver.disconnect();
+  }
+
+  // Add event listener for user scrolling
+  scrollListener() {
+    this.element.addEventListener(
+      "scroll",
+      () => {
+        this.userAtBottom = this.isAtBottom();
+      },
+      { once: true },
+    );
+  }
+
+  // Check if the user is at the bottom (allow small margin)
+  isAtBottom() {
+    if (!this.element) return false;
+    let distanceFromBottom =
+      this.element.scrollHeight -
+      this.element.scrollTop -
+      this.element.clientHeight;
+    return distanceFromBottom <= 200;
   }
 
   scrollToBottom() {
