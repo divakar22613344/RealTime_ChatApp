@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-  resources :messages
   root "pages#home"
   devise_for :users
 
@@ -13,9 +12,18 @@ Rails.application.routes.draw do
   #group_path
   resources :groups #Defines /groups/:id
 
+  #groups_messages_path
   resources :groups, only: [] do
     resources :avatar, only: [:destroy], module: :groups
+    resources :messages
   end
+
+  #room_message_path
+  resources :rooms, only: [] do
+    resources :messages
+  end
+
+  resources :messages, only: [:destroy]
 
   get 'search', to: 'search#find_all'
 

@@ -9,6 +9,7 @@ class User < ApplicationRecord
 
   # Polymorphic association for contacts
   has_many :contacts, dependent: :destroy
+  has_many :messages, dependent: :destroy
 
   has_many :conversants, dependent: :destroy
 
