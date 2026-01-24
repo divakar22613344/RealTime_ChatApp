@@ -2,9 +2,23 @@ class GroupsController < AuthorizedGroupController
     before_action :set_group, except: [:new, :create]
 
     def new
+        @group = Group.new
     end
 
     def create
+
+        @group = Group.create(name: params[:group][:name], admin_id: current_user.id, avatar: params[:group][:avatar])
+
+        if @group.persisted?
+
+            # add group to the contacts of the admin
+            current_user.added_groups << @group
+
+            @groups = Group.all.order(created_at: :desc)   
+
+        else
+            render :new, status: :unprocessable_entity
+        end
     end
 
     def show

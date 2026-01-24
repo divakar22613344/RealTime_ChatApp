@@ -1,5 +1,15 @@
 class Group < ApplicationRecord
 
+    after_create_commit :add_admin
+    after_create_commit do
+      broadcast_prepend_later_to(
+        "all_groups_#{self.admin_id}",
+        target: "groups",
+        partial: "groups/group",
+        locals: { current_user: User.find(self.admin_id) }
+        )
+    end
+
     has_one_attached :avatar
     
     belongs_to :admin, class_name: 'User', foreign_key: 'admin_id'
@@ -22,5 +32,11 @@ class Group < ApplicationRecord
              return nil
          end
      
+     end
+     
+     private
+
+     def add_admin
+         self.group_users.create(user_id: self.admin_id)
      end
 end
