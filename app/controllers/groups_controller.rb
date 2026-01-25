@@ -1,5 +1,6 @@
 class GroupsController < AuthorizedGroupController
     before_action :set_group, except: [:new, :create]
+    include NotificationQueryRedis
 
     def new
         @group = Group.new
@@ -63,6 +64,14 @@ class GroupsController < AuthorizedGroupController
    
         @message = current_user.messages.build
         @messages = @current_group.messages.order(created_at: :asc)
+
+        DeleteUnreadCountJob.perform_later(@current_group, current_user)
+        @users_notifications = query_notifications_redis(current_user)
+    end
+
+    def check_unread_notifications
+        @current_group = Group.find(params[:id])
+        DeleteUnreadCountJob.set(wait: 1.second).perform_later(@current_group,current_user)
     end
 
     def add_users

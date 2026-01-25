@@ -42,6 +42,13 @@ class MessagesController < ApplicationController
                     messageable_id: @message.messageable_id,
                     body: @message.body
                     )
+                
+                # Update the unread message count
+                AddUnreadNotificationJob.perform_later(
+                    messageable_type: @message.messageable_type,
+                    messageable_id: @message.messageable_id,
+                    sender_id: current_user.id
+                    )
 
             else
                 flash[:danger] = @message.errors.full_messages.join(", ")
@@ -72,6 +79,14 @@ class MessagesController < ApplicationController
                 messageable_type: message.messageable_type,
                 messageable_id: message.messageable_id,
                 body: last_message_body
+            )
+
+
+            # Update the unread message count
+            DeleteNotificationJob.perform_later(
+                sender_id: current_user.id,
+                messageable_type: message.messageable_type,
+                messageable_id: message.messageable_id
             )
             
             message.destroy if message

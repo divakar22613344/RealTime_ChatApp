@@ -39,6 +39,10 @@ Rails.application.routes.draw do
 
   get 'search', to: 'search#find_all'
 
+  # UNREAD NOTIFICATIONS
+  get 'users/:id/unread_notifications', to: "users#check_unread_notifications"
+  get 'groups/:id/unread_notifications', to: "groups#check_unread_notifications"
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

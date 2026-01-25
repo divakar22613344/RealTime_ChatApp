@@ -24,9 +24,22 @@
 <%= turbo_stream_from "user_mode" %>
 <%= turbo_stream_from "user_mode_channel" %>
 
-<!-- Additional streaming ffrom the Last Message Group Channel-->
+<!-- Additional streaming from the Last Message Group Channel-->
 <%= turbo_stream_from "last_message_group" %>
 
+<!-- UNREAD NOTIFICATIONS BLOCK -->
+
+<%= turbo_stream_from "add_unread_count_to_user_#{current_user.id}" %>
+<%= turbo_stream_from "add_group_unread_user_#{current_user.id}" %>
+<div id="add_notifications" >
+    <%= render partial: "layouts/notifications/add_notification_redis", locals: { recipient_id: "", current_user: current_user} %>
+</div>
+
+<%= turbo_stream_from "delete_unread_count_user_#{current_user.id}" %>
+<%= turbo_stream_from "delete_group_unread_user_#{current_user.id}" %>
+<div id="delete_notifications"></div>
+
+<!-- ///////////// -->
 
 <div class="flex flex-col md:flex-row md:space-x-0 overflow-y-auto" style="overflow-y: hidden;">
     <%= render partial:"layouts/left_column" %>
@@ -41,7 +54,7 @@
         <!-- CHAT ROOM -->
         <div data-controller = "chat" class="h-[calc(100vh-220px)] overflow-y-auto">
             <div data-controller="notifications-update">
-                <div id="messages" data-notifications-update-target="messageArea" tabindex="0">
+                <div id="messages" tabindex="0">
                     <% @messages.each do |message| %>
                         <%= render partial: "messages/message", locals: { message: message,
                         delButton: message.user == current_user || (message.messageable_type == "Group" && Group.find(message.messageable_id).admin_id == current_user.id)} %>

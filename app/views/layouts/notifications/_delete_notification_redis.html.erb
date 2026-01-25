@@ -1,0 +1,15 @@
+<% if recipient_id.present? %>
+  <% redis_updated_counts = redis_delete_notification(sender_id, recipient_id, messageable_id, messageable_type) %>
+  
+  <% if redis_updated_counts.present? %>
+    <% redis_updated_counts.each do |key, value| %>
+      <%= turbo_stream.update key do %>
+        <div class="text-white p-2 <%= 'hidden' if value.to_i == 0 %>">
+          <div class="avatar_circle bg-green-500" style="padding:5px; width:36px; height:36px; outline:0; font-size:16px;">
+            <div><%= value %></div>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

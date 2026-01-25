@@ -18,7 +18,13 @@
             </div>
         </div>
         <!-- If the url line doesn't include /users or /contacts or /groups -->
-        <div id="user_count_<%= user.id if (params[:id].to_i != user.id && request.url.include?("/users")) || request.url.include?("/contacts") || request.url.include?("/groups") %>">
+        <% in_same_user_page = params[:controller] == "users" && params[:id].to_i == user.id %>
+
+        <% if in_same_user_page %>
+            <div>
+        <% else %>
+            <div id="user_count_<%= user.id %>">
+        <% end %>
             <div class="text-white p-2 hidden">
                 <div class="avatar_circle bg-green-500 " style="padding:5px; width:36px; height:36px; outline:0px;font-size: 16px;">
                     <div>

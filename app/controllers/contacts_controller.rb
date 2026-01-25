@@ -1,7 +1,10 @@
 class ContactsController < ApplicationController
+  include NotificationQueryRedis
     def index
         @users = current_user.added_users
         @groups = current_user.added_groups
+
+        @users_notifications = query_notifications_redis(current_user)
     end
 
     def create
