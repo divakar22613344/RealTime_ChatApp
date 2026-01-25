@@ -1,6 +1,7 @@
 class Message < ApplicationRecord
   belongs_to :user
   belongs_to :messageable, polymorphic: true
+  has_many_attached :attachments, dependent: :destroy
 
   after_create_commit :broadcast_creation
   after_destroy_commit :broadcast_destroy

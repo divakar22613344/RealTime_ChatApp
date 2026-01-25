@@ -6,7 +6,7 @@ class MessagesController < ApplicationController
             @message = messageable.messages.build(
                 body: params[:message][:body],
                 user_id: current_user.id,
-                # attachments: message_params[:attachments]
+                attachments: params[:message][:attachments]
                 )
 
             if @message.save

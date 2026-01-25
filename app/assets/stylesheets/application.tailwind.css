@@ -188,3 +188,62 @@
     visibility 0.3s ease !important;
   pointer-events: auto !important;
 }
+
+/* ATTACHMENTS */
+
+.attachment-preview {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  margin-right: 10px;
+  max-height: 50px;
+  background-size: contain;
+  font-size: 50px;
+  text-align: bottom;
+  vertical-align: middle;
+  line-height: 0px;
+  cursor: pointer;
+}
+
+.image-preview, .icon-preview {
+  top: 0;
+  left: 0;
+  display: block;
+  position: absolute;
+  background-size: contain;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5rem;
+}
+
+.icon-xmark {
+  position: absolute;
+  top: 5px;
+  left: 11px;
+  font-size: 35px;
+  padding: 3px;
+  color: rgb(158, 158, 158);
+}
+
+/* Button & icon delete */  
+.icon-delete{
+  opacity: 0.0;
+}
+
+.attachment-preview:hover div.icon-delete, .attachment-preview.active div.icon-delete{
+  opacity: 1;
+}
+
+.attachment-preview:hover div.button-delete, .attachment-preview.active div.button-delete{
+  opacity:0.5;
+}
+
+.attachment-preview:hover svg.svg-inline--fa.fa-xmark.icon-xmark, .attachment-preview.active svg.svg-inline--fa.fa-xmark.icon-xmark{
+  color: rgb(224, 0, 0);
+}
+
+#attachments-container {
+  display: flex;
+  justify-content: space-between;
+}
