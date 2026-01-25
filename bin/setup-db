@@ -1,0 +1,30 @@
+#!/usr/bin/env ruby
+
+require 'fileutils'
+
+# Load Rails environment
+ENV['RAILS_ENV'] ||= 'production'
+require_relative '../config/environment'
+
+puts "Starting database setup..."
+
+begin
+  puts "Creating database if it doesn't exist..."
+  ActiveRecord::Tasks::DatabaseTasks.create
+  puts "✓ Database created or already exists"
+rescue ActiveRecord::DatabaseAlreadyExists => e
+  puts "✓ Database already exists"
+rescue => e
+  puts "✗ Error creating database: #{e.message}"
+end
+
+begin
+  puts "Running migrations..."
+  ActiveRecord::Tasks::DatabaseTasks.migrate
+  puts "✓ Migrations completed"
+rescue => e
+  puts "✗ Error running migrations: #{e.message}"
+  exit 1
+end
+
+puts "Database setup complete!"
