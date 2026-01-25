@@ -8,15 +8,20 @@ class Users::SessionsController < Devise::SessionsController
   #   super
   # end
 
-  # POST /resource/sign_in
-  # def create
-  #   super
-  # end
+  def create
+    super do |user|
+      # After Devise successfully logs the user in, call mark_user_online
+      UserModeChannel.mark_user_mode(user, "online")
+    end
+  end
 
   # DELETE /resource/sign_out
-  # def destroy
-  #   super
-  # end
+  def destroy
+    if current_user
+      UserModeChannel.mark_user_mode(current_user, "offline") # Mark user offline
+    end
+    super # Call Devise's original destroy method
+  end
 
   # protected
 

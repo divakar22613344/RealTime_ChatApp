@@ -4,8 +4,8 @@
             <div class="relative inline-flex items-center justify-center">
                 <div class="flex items-center justify-center relative">
                     <%= render partial: "layouts/avatar/avatar", locals: {instance: user } %>
-                    <%#= render "users/mode", user: user %>
                 </div>
+                <%= render "users/mode", user: user %>
             </div>
 
             <div class="text-left ">

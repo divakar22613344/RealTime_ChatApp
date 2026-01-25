@@ -1,0 +1,5 @@
+<div id="chat_header_members_<%= instance.id %>">
+    <% if instance&.is_a?(Group) %>
+        <%= instance&.users&.count %>  member<%= 's' if instance&.users.count > 1 %><% if count.present? &&  count > 0%>, <%= count %> online<%end%>           
+    <% end %>
+</div>

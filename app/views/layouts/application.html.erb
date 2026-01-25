@@ -18,7 +18,7 @@
     <%= javascript_importmap_tags %>
 </head>
 
-<body>
+<body data-current-user="<%= current_user.present? %>">
     <!-- For modal window -->     
     <%= turbo_frame_tag :modal %>
 

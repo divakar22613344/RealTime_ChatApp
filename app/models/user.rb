@@ -18,6 +18,11 @@ class User < ApplicationRecord
   # between users and groups where users act as admins. 
   has_many :admin_groups, class_name: 'Group', foreign_key: 'admin_id'
 
+  has_many :group_users
+  has_many :groups, through: :group_users  # ✅ This lets us call `user.groups`
+
+  enum :mode, [:offline, :online], default: :offline
+
   # Define associations for added users and groups separately
   has_many :added_users, through: :contacts, source: :contactable, source_type: 'User'
   has_many :added_groups, through: :contacts, source: :contactable, source_type: 'Group'
@@ -42,6 +47,14 @@ class User < ApplicationRecord
  
   def except_current_user(users)
     users.reject { |user| user.id == self.id }
+  end
+
+  def mode_color(mode)
+    mode_classes = {
+      "online" => "bg-green-500",
+      "offline" => "bg-gray-300"
+    }   
+    mode_classes.fetch(mode, "bg-gray-300")
   end
 
 end

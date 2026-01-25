@@ -4,8 +4,8 @@
         <div class="relative inline-flex items-center justify-center">
             <div class="flex items-center justify-center relative">
             <%= render partial: "layouts/avatar/avatar", locals: {instance: group_user } %>
-            <%#= render "group_users/group_user_mode", user: group_user %>       
             </div>
+            <%= render "group_users/group_user_mode", user: group_user %>       
         </div>
         <div class="text-left pt-2">
             <% if current_user&.id != group_user&.id %>
