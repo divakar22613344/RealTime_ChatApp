@@ -36,6 +36,13 @@ class MessagesController < ApplicationController
                     )
                 end                 
 
+                # Update the last message previews
+                LastMessageJob.perform_later(
+                    messageable_type: @message.messageable_type,
+                    messageable_id: @message.messageable_id,
+                    body: @message.body
+                    )
+
             else
                 flash[:danger] = @message.errors.full_messages.join(", ")
                 redirect_back(fallback_location: root_path)
@@ -50,6 +57,23 @@ class MessagesController < ApplicationController
     def destroy
         begin
             message = Message.find(params[:id])
+
+            # Find the body of the latest message (excluding the one being destroyed)
+            last_message_body = message.messageable.messages
+                                        .where.not(id: message.id)
+                                        .order(id: :desc)
+                                        .limit(1)
+                                        .pluck(:body)
+                                        .first
+                                        .presence || ""
+
+            # Enqueue broadcast job with messageable context
+            LastMessageJob.perform_later(
+                messageable_type: message.messageable_type,
+                messageable_id: message.messageable_id,
+                body: last_message_body
+            )
+            
             message.destroy if message
             
         rescue

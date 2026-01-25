@@ -122,6 +122,8 @@ GEM
       tzinfo
     ffi (1.17.3-x64-mingw-ucrt)
     ffi (1.17.3-x86_64-linux-gnu)
+    foreman (0.90.0)
+      thor (~> 1.4)
     fugit (1.12.1)
       et-orbi (~> 1.4)
       raabro (~> 1.4)
@@ -203,6 +205,7 @@ GEM
       racc
     pg (1.6.3-x64-mingw-ucrt)
     pg (1.6.3-x86_64-linux)
+    pond (0.5.0)
     pp (0.6.3)
       prettyprint
     prettyprint (0.2.0)
@@ -390,11 +393,13 @@ DEPENDENCIES
   debug
   devise (~> 4.9)
   dotenv
+  foreman
   image_processing (~> 1.2)
   importmap-rails
   jbuilder
   kamal
   pg (~> 1.1)
+  pond
   propshaft
   puma (>= 5.0)
   rails (~> 8.1.2)

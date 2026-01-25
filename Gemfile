@@ -72,3 +72,7 @@ gem "devise", "~> 4.9"
 gem 'dotenv', groups: [:development, :test]
 
 gem "redis"
+
+#Install Redshift pond
+gem 'pond'
+gem 'foreman'

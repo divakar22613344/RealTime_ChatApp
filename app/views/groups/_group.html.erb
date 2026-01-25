@@ -1,3 +1,5 @@
+<%= turbo_stream_from "last_message_group_#{group.id}" %>
+
 <div>
     <div class="flex justify-between items-center p-2 rounded-lg hover:bg-gray-100 <%= "bg-gray-100" if params[:id].to_i == group.id && request.url.include?("/groups/") %>">
         <div id="group_<%=group.id %>" class="text-left flex">
@@ -6,8 +8,8 @@
                 <h4>
                     <%= link_to group.name, group_path(group), class: "font-semibold" %>
                 </h4>
-                <div id="last_message_group_<%= group.id%>">
-                    <%#= group.messages&.last&.body %>
+                <div id="last_message_group_<%= group.id%>" class="text-sm">
+                    <%= group.messages&.last&.body %>
                 </div>
             </div>
         </div>

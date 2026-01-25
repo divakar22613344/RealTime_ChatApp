@@ -12,8 +12,8 @@
                 <%= link_to user.name, user_path(user.id), 
                 class: "px-3 pt-2 font-semibold text-grey-800 hover:underline hover:bg-gray-100" %>
 
-                <div id="last_message_user_<%= user.id%>" class="px-3 pt-0">
-                    <%#= last_message_room(current_user, user) if current_user.present? %>
+                <div id="last_message_user_<%= user.id%>" class="px-3 pt-0 text-sm">
+                    <%= last_message_room(current_user, user) if current_user.present? %>
                 </div>
             </div>
         </div>
