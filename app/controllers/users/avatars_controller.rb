@@ -6,12 +6,12 @@ class Users::AvatarsController < ApplicationController
  
     def destroy
 
-        # Broadcasting Logic
-        # if current_user
-        #    UserUpdateProfileJob.set(wait: 1.seconds).perform_later(
-        #      current_user.id
-        #   )
-        #end
+        #Broadcasting Logic
+        if current_user
+           UserProfileUpdateJob.set(wait: 1.seconds).perform_later(
+             current_user.id
+          )
+        end
 
         # Remove the avatar attachment, its blob, and the stored file asynchronously
         @user.avatar.purge_later

@@ -1,4 +1,4 @@
-<div id="avatar_big_<%= instance.id %>" style="width:100%">                     
+<div id="avatar_big" style="width:100%">                     
     <% if instance.avatar.present? %>
         <div class="w-full flex justify-center items-center overflow-hidden"  style=" <%= gradient_from_created_at(instance.created_at) %>">
                 <%= image_tag instance.avatar, class:"max-w-full object-cover", style:"width: 100%; object-fit: cover;position: relative;" %> 

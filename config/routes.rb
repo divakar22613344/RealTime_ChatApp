@@ -1,6 +1,9 @@
 Rails.application.routes.draw do
   root "pages#home"
-  devise_for :users
+  devise_for :users, controllers: {
+    sessions: "users/sessions",
+    registrations: "users/registrations"
+  }
 
   # user_path
   resources :users, only: [:show] # Defines /users/:id

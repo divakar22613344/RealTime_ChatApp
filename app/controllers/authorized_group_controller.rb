@@ -5,8 +5,13 @@ class AuthorizedGroupController < ApplicationController
   
     def set_current_group
       if (params[:controller] == "groups" && params[:id].present?) 
-        @current_group = Group.find(params[:id]) 
-        authorize_group_member
+        begin
+          @current_group = Group.find(params[:id]) 
+          authorize_group_member
+        rescue ActiveRecord::RecordNotFound
+          flash[:alert] = "The group has been deleted or is no longer available."
+          redirect_to root_path
+        end
       end
     end
   

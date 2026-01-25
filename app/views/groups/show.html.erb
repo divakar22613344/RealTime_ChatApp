@@ -16,6 +16,7 @@
 <!-- Belongs the contacts index page and the current_group -->
 <%= turbo_stream_from "users" %>
 <%= turbo_stream_from "all_contacts_#{current_user.id}" %>
+<%= turbo_stream_from "all_groups_#{current_user.id}" %>
 
 <%= turbo_stream_from "user_#{current_user.id}_channel" %>
 <%= turbo_stream_from "user_notification_#{current_user.id}_channel" %>

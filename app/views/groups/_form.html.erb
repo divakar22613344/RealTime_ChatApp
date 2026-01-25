@@ -2,16 +2,14 @@
 
     <div class="my-5">
         <!-- AVATAR BLOCK -->
-        <%#= form.label :avatar %>
-        <%# if @group.avatar.present?%>
+        <%= form.label :avatar %>
+        <% if @group.avatar.present? %>
         
-            <!-- <div id="group_avatar_<%#= @group.id %>">          
-                <%#= image_tag @group.avatar, class:"w-1/3" %>
-                <%#= link_to "Delete Avatar", group_avatar_path(@group), method: :delete, data: {turbo_method: :delete, turbo_confirm: "Are You sure?"}, class: "rounded-lg py-3 ml-2 px-5 bg-gray-100 inline-block font-medium" %>
+            <div id="group_avatar_<%= @group.id %>">          
+                <%= image_tag @group.avatar, class:"w-1/3" %>
             </div>
-            -->
-        <%#end%>
-        <%#= form.file_field :avatar, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+        <% end %>
+        <%= form.file_field :avatar, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
     </div>
     <div class="flex">
     <div class="w-full md:w-3/12 pr-2" style="min-width:200px">

@@ -1,0 +1,9 @@
+<turbo-stream action="execute">
+  <template>
+    document.addEventListener('turbo:load', function() {
+      console.log("Group deleted - redirecting to home");
+      window.Turbo.visit("/");
+    }, { once: true });
+    window.Turbo.visit("/");
+  </template>
+</turbo-stream>

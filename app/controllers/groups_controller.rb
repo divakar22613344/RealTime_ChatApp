@@ -21,6 +21,39 @@ class GroupsController < AuthorizedGroupController
         end
     end
 
+    def edit        
+    end
+
+    def update
+
+        if params[:group][:name].present? 
+         
+             if params[:group][:avatar].present?
+                 @group.update(name: params[:group][:name], avatar: params[:group][:avatar]) 
+             else @group.update(name: params[:group][:name]) 
+             end
+        end
+
+        user_ids = @group.users.pluck(:id)
+
+        GroupUpdateJob.set(wait: 1.seconds).perform_later(
+            @group.id, current_user, user_ids
+        )        
+    end
+
+    def destroy        
+        user_ids = @group.group_users.pluck(:user_id)
+        @group.destroy
+       
+        GroupDeleteBroadcastJob.set(wait: 1.seconds).perform_later(
+           user_ids
+        )
+           
+        respond_to do |format|
+            format.html { redirect_to "/users/#{current_user.id}/contacts", notice: "Group was successfully destroyed." }
+        end       
+    end
+
     def show
         @users = current_user.added_users
         @groups = current_user.added_groups

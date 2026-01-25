@@ -10,6 +10,8 @@ class Group < ApplicationRecord
         )
     end
 
+    after_destroy_commit :broadcast_group_deletion
+
     has_one_attached :avatar
     
     belongs_to :admin, class_name: 'User', foreign_key: 'admin_id'
@@ -38,5 +40,15 @@ class Group < ApplicationRecord
 
      def add_admin
          self.group_users.create(user_id: self.admin_id)
+     end
+
+     def broadcast_group_deletion
+       # Broadcast to each user in the group to redirect them
+       self.users.each do |user|
+         Turbo::StreamsChannel.broadcast_render_to(
+           "user_#{user.id}_channel",
+           partial: "groups/deleted_notification"
+         )
+       end
      end
 end

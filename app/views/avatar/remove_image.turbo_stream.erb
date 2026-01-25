@@ -4,18 +4,19 @@
     <% case partial %>
         <% when "groups/group" %>
             <%= render partial: partial, locals: { instance:, group: @group } %>
+            
+            <%= turbo_stream.update avatar_big do %>
+                <%= render partial: "layouts/avatar/avatar_big", locals: {instance:  } %>
+            <% end %>
+
+            <%= turbo_stream.update chat_header do %>
+                <%= render partial: "layouts/header/chat_header", locals: {instance:  } %>
+            <% end %>
         <% when "users/user" %>
             <%= render partial: partial, locals: { instance:, user: @user } %>
     <% end %>
 
 <% end %>
 
-<%#= turbo_stream.update avatar_big do %>
-    <%#= render partial: "layouts/avatar/avatar_big", locals: {instance:  } %>
-<%# end %>
-
-<%#= turbo_stream.update chat_header do %>
-    <%#= render partial: "layouts/header/chat_header", locals: {instance:  } %>
-<%# end %>
 
 <%= turbo_stream.remove instance_avatar %>
