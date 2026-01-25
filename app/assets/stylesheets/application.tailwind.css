@@ -247,3 +247,33 @@
   display: flex;
   justify-content: space-between;
 }
+
+/* MOBILE SETTINGS */
+
+.h-70 {
+  height:calc(100vh - 177px);
+}
+
+.h-80 {
+  height:calc(100vh - 250px);  
+}
+
+.h-82 {
+  height:calc(100vh - 245px);  
+}
+
+.h-84 {
+  height:calc(100vh - 220px);
+}
+
+.h-85 {
+  height:calc(100vh - 154px);
+}
+
+.h-90 {
+  height:calc(100vh - 104px);
+}
+
+.h-100 {
+  height:calc(100vh - 72px); 
+}

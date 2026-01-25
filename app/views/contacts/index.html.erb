@@ -26,10 +26,24 @@
 
 <!-- ///////////// -->
 
+<%  if mobile_device? %>
+<!-- Mobile view -->
+  <!-- -->
+   <div class="block md:hidden relative overflow-hidden w-full h-100" data-controller="slide" style="overflow-y: hidden;">
+    <div class="absolute inset-0 transition-transform transform translate-x-0 bg-gray-200" >
 
-<div class="flex flex-col md:flex-row md:space-x-0 overflow-y-auto" style="overflow-y: hidden;">
-    <%= render partial:"layouts/left_column" %>
+        <%= render partial: "layouts/mobile/contacts_list", locals:{ groups: @groups, user_mode: ""} %>            
 
-    <div class="bg-gray-100 p-4 pb-2 md:col-span-1 md:w-2/3 overflow-y-auto sm:h-[calc(100vh-65px)] h-[calc(75vh-65px)]">
     </div>
-</div>
+  </div>
+ 
+<% else %>
+ <!-- Desktop view -->
+
+    <div class="flex flex-col md:flex-row md:space-x-0 overflow-y-auto" style="overflow-y: hidden;">
+        <%= render partial:"layouts/left_column" %>
+
+        <div class="bg-gray-100 p-4 pb-2 md:col-span-1 md:w-2/3 overflow-y-auto sm:h-[calc(100vh-65px)] h-[calc(75vh-65px)]">
+        </div>
+    </div>
+<% end %>

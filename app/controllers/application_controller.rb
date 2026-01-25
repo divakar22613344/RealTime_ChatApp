@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::Base
-  helper_method :last_message_room, :redis_add_notification,
+  helper_method :mobile_device?, :tablet_device?, :desktop_device?,
+                :last_message_room, :redis_add_notification,
                 :redis_delete_notification
   
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
@@ -11,6 +12,24 @@ class ApplicationController < ActionController::Base
   before_action :configure_permitted_parameters, if: :devise_controller?
 
   private
+
+    # Sets @is_mobile and @is_desktop based on the User-Agent string.
+    def detect_device
+      @is_mobile = @browser.device.mobile?
+      @is_desktop = !@is_mobile
+    end
+
+    # Returns true if the User-Agent matches common mobile device patterns.  
+    def mobile_device?     
+      mobile_regex = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i
+      user_agent = request.user_agent
+      return true if (user_agent.match?(mobile_regex) || /iPad(?:\s*Mini|\s*Air)?|iPad(?:.*CPU.*OS|.*Macintosh.*OS)/.match?(user_agent))
+    end
+
+    # Returns true if the request is not from a mobile device.
+    def desktop_device?
+      !mobile_device?
+    end
 
     def last_message_room(user1,user2)
       user = [user1,user2].sort

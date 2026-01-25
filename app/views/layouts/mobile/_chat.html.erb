@@ -1,0 +1,23 @@
+<div class="bg-gray-100 p-4 pb-2 overflow-y-auto h-85">      
+    <% if current_instance %>
+        <div>
+            <div id="chat_header" class="flex bg-gray-100">
+                <%= render partial: "layouts/header/chat_header", locals: {instance: current_instance } %>
+            </div>  
+            <div data-controller = "chat" class="h-80 overflow-y-auto">
+                <div data-controller="notifications-update">
+                    <div id="messages" data-notifications-update-target="messageArea" tabindex="0">
+                        <% @messages.each do |message| %>
+                            <%= render partial: "messages/message", locals: { message: message,
+                            delButton: message.user == current_user || (message.messageable_type == "Group" && Group.find(message.messageable_id).admin_id == current_user.id)} %>
+                        <% end %>
+                    </div>
+                </div>      
+            </div>
+        </div>
+    <% end %> 
+</div>
+<div class="py-2 px-2">        
+    <!-- RENDER NEW MESSAGE FORM -->
+    <%= render 'messages/form_new_message' %>       
+</div>

@@ -12,6 +12,7 @@
 <%= turbo_stream_from "user_mode" %>
 <%= turbo_stream_from "user_mode_channel" %>
 <%= turbo_stream_from "user_notification_#{current_user.id}_channel" %>
+<%= turbo_stream_from "all_contacts_#{current_user.id}" %>
 
 <!-- UNREAD NOTIFICATIONS BLOCK -->
 
@@ -27,8 +28,43 @@
 
 <!-- ///////////// -->
 
-<div class="flex flex-col md:flex-row md:space-x-0 overflow-y-auto" style="overflow-y: hidden;">
-    <%= render partial: "layouts/left_column" %> 
+<% if mobile_device? %>
+  <!-- MOBILE VIEW -->
+    <div class="bg-gray-100 p-4 pb-2 overflow-y-auto h-100" >
+      <div>
+            <div class ="flex justify-between">
+                <div class="text-left">
+                <h2 class="font-bold">Write a message to <span class="uppercase">"<%= @user&.name || @current_room.name %>"</span></h2>  
+                </div>
+                <div>
+                    <%= render partial: 'add_or_remove_contact' %>
+                </div>  
+            </div>
+
+            <div data-controller = "chat" class="h-80 overflow-y-auto">
+                  <div data-controller="notifications-update">
+                    <div id="messages" data-notifications-update-target="messageArea" tabindex="0">
+                          <% @messages.each do |message| %>
+                            <%= render partial: "messages/message", locals: { message: message,                      
+                              delButton: message.user == current_user, 
+                              } %>
+                          <% end %>
+                    </div> 
+                  </div>       
+            </div>
+
+
+      </div>
+      <div class="py-2">        
+        <!-- RENDER NEW MESSAGE FORM -->
+        <%= render 'messages/form_new_message' %>  
+      </div>     
+    </div>
+  
+<% else %>
+  <!-- DESKTOP VIEW -->
+    <div class="flex flex-col md:flex-row md:space-x-0 overflow-y-auto" style="overflow-y: hidden;">
+        <%= render partial: "layouts/left_column" %> 
 
     <!-- RIGHT COLUMN--> 
     <div class="bg-gray-100 p-4 pb-2 md:col-span-1 md:w-2/3 overflow-y-auto sm:h-[calc(100vh-65px)] h-[calc(75vh-65px)]">
@@ -60,3 +96,4 @@
         </div>
     </div>
 </div>
+<% end %>
